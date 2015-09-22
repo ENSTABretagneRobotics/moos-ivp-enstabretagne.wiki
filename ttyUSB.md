@@ -13,26 +13,26 @@ SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{seria
 
 ***
 
-keller : /dev/keller
-pololu : /dev/pololu
-xsens : /dev/xsens
-gps :   /dev/gps
-sonar_micron : /dev/sonar_micron
-sonar_miniking : /dev/sonar_miniking
-modem : /dev/modem
+- keller : /dev/keller
+- pololu : /dev/pololu
+- xsens : /dev/xsens
+- gps :   /dev/gps
+- sonar_micron : /dev/sonar_micron
+- sonar_miniking : /dev/sonar_miniking
+- modem : /dev/modem
 
 ***
 
-# Keller
+Keller
 SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="keller", GROUP="dialout"
 
-# Pololu
+Pololu
 SUBSYSTEM=="tty", ATTRS{idVendor}=="1ffb", ATTRS{idProduct}=="008c", ATTRS{serial}=="00103389", SYMLINK+="pololu", MODE="0666", GROUP="dialout"
 
-# XSens
+XSens
 SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="d38b", ATTRS{serial}=="XSXR23E7", SYMLINK+="xsens", GROUP="dialout", MODE="0660"
 
-# FTDI HUB
+FTDI HUB
 
 KERNEL=="ttyUSB*", SUBSYSTEM=="tty", DRIVER=="", ATTRS{bInterfaceNumber}=="00", ATTRS{interface}=="Quad RS232-HS", SYMLINK+="gps"
 
