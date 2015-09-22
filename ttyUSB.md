@@ -5,6 +5,7 @@
 ```
 usb-devices
 ```
+```
 udevadm info --name=/dev/ttyS1 --attribute-walk
 ```
 In /etc/udev/rules.d, Create a new file called 99-usb-serial.rules
